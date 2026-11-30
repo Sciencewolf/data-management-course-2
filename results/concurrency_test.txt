@@ -1,0 +1,10 @@
+Concurrency: 2 buyers, the last unit of P0001, 50 rounds per version, isolation read committed, pause 20 ms before the write
+  checkout (conditional UPDATE)          50 rounds: 1 commit + 1 out_of_stock: 50
+                                         units sold 50 of 50 available; final stock per round: min 0, max 0; other errors: none
+  checkout_naive (read, check, write)    50 rounds: 2 commits (oversold by 1): 50
+                                         units sold 100 of 50 available; final stock per round: min 0, max 0; other errors: none
+
+Transaction: a failing item rolls back the whole order
+  cart {P0001: 2, P0002: 1}, stock P0001=5, P0002=0; P0001 is decreased first -> OutOfStock(P0002); P0001 stock after: 5 (expected 5), new orders: 0 (expected 0), cart kept: True
+
+Result: checkout PASSES (50/50 rounds with exactly one commit; transaction test passed); naive version oversold in 50/50 rounds

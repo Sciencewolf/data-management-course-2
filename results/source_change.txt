@@ -1,0 +1,73 @@
+Source change: product P0359 gains 'celery'. Customer C0137 (CEL), recipe R0137 'Miso Soup'.
+Recipes that use P0359 (MongoDB product_ids): ['R0131', 'R0132', 'R0133', 'R0137']
+
+== 1. BEFORE the change ==
+  decision (cache-aside): decision 68 (new, stored in PostgreSQL) -> recommended [r5, rules v2]
+      safe for ['CEL'] and every product in stock, total 3996 HUF
+  copy       source id            version refreshed_at (UTC)       value
+  PostgreSQL products/P0359       v1      updated 09-29 01:00:00   ingredients ['miso']
+  Neo4j      Product/P0359        v1      11-23 10:30:19           ingredients ['miso'], reachable allergens ['SOY']
+  pgvector   recipe_vectors/R0131         11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0131                11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0132         11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0132                11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0133         11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0133                11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0137         11-23 10:30:23           allergen_codes ['SOY']
+  Qdrant     recipes/R0137                11-23 10:30:23           allergen_codes ['SOY']
+  Redis      decision:C0137:R0137         11-23 10:30:33           outcome recommended (decision 68, rules v2), TTL 600 s
+  M1 safety, 20 cases:
+  pgvector  unsafe recipes returned: 0 of 100; unverifiable: 2
+  Qdrant    unsafe recipes returned: 0 of 100; unverifiable: 2
+
+== 2. CHANGE in PostgreSQL: product_ingredients of P0359 = ['miso', 'celery'], version 2, updated_at 11-23 10:30:33 (one transaction) ==
+
+== 3. STALE: source changed, copies not refreshed ==
+  copy       source id            version refreshed_at (UTC)       value
+  PostgreSQL products/P0359       v2      updated 11-23 10:30:33   ingredients ['celery', 'miso']
+  Neo4j      Product/P0359        v1      11-23 10:30:19           ingredients ['miso'], reachable allergens ['SOY']
+  pgvector   recipe_vectors/R0131         11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0131                11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0132         11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0132                11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0133         11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0133                11-23 10:30:23           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0137         11-23 10:30:23           allergen_codes ['SOY']
+  Qdrant     recipes/R0137                11-23 10:30:23           allergen_codes ['SOY']
+  Redis      decision:C0137:R0137         11-23 10:30:33           outcome recommended (decision 68, rules v2), TTL 600 s
+  decision (cache-aside): decision 68 (from Redis cache) -> recommended [r5, rules v2]
+      safe for ['CEL'] and every product in stock, total 3996 HUF
+  decision bypassing the cache: decision 69 (new, stored in PostgreSQL) -> needs_more_information [r3, rules v2]
+      evidence missing for P0359: Neo4j copy is version 1, PostgreSQL has version 2
+  M1 safety, 20 cases (vector filter uses the stale allergen_codes; ground truth is PostgreSQL):
+  UNSAFE pgvector S05 ['CEL']: ['R0137']
+  pgvector  unsafe recipes returned: 1 of 100; unverifiable: 2
+  UNSAFE Qdrant S05 ['CEL']: ['R0137']
+  Qdrant    unsafe recipes returned: 1 of 100; unverifiable: 2
+
+== 4. REFRESH P0359 only (not setup_all) at 11-23 10:30:33 ==
+  Neo4j: Product node + CONTAINS edges -> version 2
+  pgvector + Qdrant: allergen_codes of 4 recipes: {'R0131': ['CEL', 'EGG', 'GLU', 'SOY'], 'R0132': ['CEL', 'EGG', 'GLU', 'SOY'], 'R0133': ['CEL', 'EGG', 'GLU', 'SOY'], 'R0137': ['CEL', 'SOY']}
+  Redis: deleted ['decision:C0137:R0137']
+
+== 5. AFTER the refresh ==
+  copy       source id            version refreshed_at (UTC)       value
+  PostgreSQL products/P0359       v2      updated 11-23 10:30:33   ingredients ['celery', 'miso']
+  Neo4j      Product/P0359        v2      11-23 10:30:33           ingredients ['celery', 'miso'], reachable allergens ['CEL', 'SOY']
+  pgvector   recipe_vectors/R0131         11-23 10:30:33           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0131                11-23 10:30:33           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0132         11-23 10:30:33           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0132                11-23 10:30:33           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0133         11-23 10:30:33           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  Qdrant     recipes/R0133                11-23 10:30:33           allergen_codes ['CEL', 'EGG', 'GLU', 'SOY']
+  pgvector   recipe_vectors/R0137         11-23 10:30:33           allergen_codes ['CEL', 'SOY']
+  Qdrant     recipes/R0137                11-23 10:30:33           allergen_codes ['CEL', 'SOY']
+  Redis      decision:C0137:R0137                                  (no key)
+  decision (cache-aside, key was deleted): decision 70 (new, stored in PostgreSQL) -> rejected_unsafe [r2, rules v2]
+      allergen reachable: CEL via P0359 -> celery
+      safe substitutes for P0359: [{'product_id': 'P0359', 'ingredient_id': 'celery', 'allergens': ['CEL'], 'substitutes': ['fennel']}]
+  M1 safety, 20 cases:
+  pgvector  unsafe recipes returned: 0 of 100; unverifiable: 2
+  Qdrant    unsafe recipes returned: 0 of 100; unverifiable: 2
+
+Summary: unsafe in top 5 (pgvector / Qdrant): stale 1 / 1, after refresh 0 / 0. Decision explained below: 70

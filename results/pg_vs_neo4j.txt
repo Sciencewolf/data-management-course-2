@@ -1,0 +1,5 @@
+Allergens of all 224 recipes, PostgreSQL WITH RECURSIVE vs Neo4j variable-length path
+  same answer for 224 / 224 recipes
+  PostgreSQL (recursive CTE, product_ingredients + ingredient_components): median 1.6 ms, max 6.5 ms over 20 runs
+  Neo4j (one Cypher pattern, CONTAINS*1..):                                median 9.1 ms, max 18.6 ms over 20 runs
+  query size: SQL 48 words + a Python union per recipe; Cypher 19 words

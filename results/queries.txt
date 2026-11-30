@@ -1,0 +1,9 @@
+$ python -m grocery.queries
+Recipe R0003 Classic Pesto Pasta: products ['P0035', 'P0373', 'P0226', 'P0094', 'P0238', 'P0404']
+PostgreSQL availability: {'can_buy_now': True, 'total_price': Decimal('8454.00'), 'out_of_stock': []}
+Neo4j allergens: ['GLU', 'MLK']
+Neo4j for GLU+MLK: {'product_id': 'P0035', 'ingredient_id': 'pasta', 'allergens': ['GLU'], 'safe_substitutes': ['chickpea_pasta', 'rice_pasta']}
+Neo4j for GLU+MLK: {'product_id': 'P0094', 'ingredient_id': 'parmesan', 'allergens': ['MLK'], 'safe_substitutes': ['nutritional_yeast']}
+Neo4j for GLU+MLK: {'product_id': 'P0373', 'ingredient_id': 'pesto', 'allergens': ['MLK'], 'safe_substitutes': []}
+MongoDB recipes under 30 min using P0404: [('R0035', 'Greek Salad', 5), ('R0030', 'Gambas al Ajillo', 10), ('R0042', 'Menemen', 10), ('R0180', 'Avocado Toast with Chili', 10), ('R0002', 'Prawn Pesto Pasta', 15), ('R0013', 'Caprese Salad', 15), ('R0051', 'Tabbouleh', 15), ('R0055', 'Fattoush', 15), ('R0063', 'Moroccan Carrot Salad', 15), ('R0001', 'Chicken Pesto Pasta', 20), ('R0021', 'Salade Nicoise', 25), ('R0028', 'Gazpacho', 25), ('R0049', 'Hummus', 25)]
+

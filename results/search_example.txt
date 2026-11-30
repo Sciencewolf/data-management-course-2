@@ -1,0 +1,17 @@
+$ python -m grocery.search quick vegetarian dinner --customer C0007
+Request "quick vegetarian dinner" for customer C0007, allergies ['EGG', 'GLU', 'MLK', 'NUT']
+
+pgvector, one SQL statement (2.1 ms):
+  R0063  0.624    8075.00 HUF  Moroccan Carrot Salad
+  R0049  0.568    7835.00 HUF  Hummus
+  R0040  0.541    7544.00 HUF  Fasolada
+  R0074  0.532    4333.00 HUF  Chana Masala
+  R0219  0.523    5207.00 HUF  Fried Plantains
+
+Qdrant + PostgreSQL, three steps (4.3 ms):
+  R0063  0.624    8075.00 HUF  Moroccan Carrot Salad
+  R0049  0.568    7835.00 HUF  Hummus
+  R0040  0.541    7544.00 HUF  Fasolada
+  R0074  0.532    4333.00 HUF  Chana Masala
+  R0219  0.523    5207.00 HUF  Fried Plantains
+

@@ -1,0 +1,23 @@
+Stored rows of decision 70 (queries: decisions JOIN rule_sets, decision_inputs, decision_passages)
+  decisions: decided_at=2026-11-23 10:30:33 UTC customer=C0137 recipe=R0137 outcome=rejected_unsafe rule=r2 rule_version=2
+             reason: allergen reachable: CEL via P0359 -> celery
+  rule_sets v2: valid 2026-11-23 .. now (active) - Missing evidence (allergy record, ingredient list, current graph copy) gives needs_more_information instead of a guess.
+             order: r1:needs_more_information -> r2:rejected_unsafe -> r3:needs_more_information -> r4:not_available -> r5:recommended
+  decision_inputs:
+    mongodb  recipes/R0137      v1  {"title": "Miso Soup", "product_ids": ["P0359", "P0138", "P0291", "P0236"]}
+    neo4j    Product/P0138      v1 refreshed_at=2026-11-23 10:30:19  {"present": true, "allergen_paths": []}
+    neo4j    Product/P0236      v1 refreshed_at=2026-11-23 10:30:19  {"present": true, "allergen_paths": []}
+    neo4j    Product/P0291      v1 refreshed_at=2026-11-23 10:30:19  {"present": true, "allergen_paths": []}
+    neo4j    Product/P0359      v2 refreshed_at=2026-11-23 10:30:33  {"present": true, "allergen_paths": [{"via": ["celery"], "allergen": "CEL"}]}
+    postgres customers/C0137    v1  {"allergy_codes": ["CEL"], "allergies_recorded_at": "2025-02-11T12:00:00+00:00"}
+    postgres products/P0138     v1  {"name": "GreenField Tofu 200 g", "quantity": 8, "unit_price": 1599.0, "updated_at": "2026-10-01T05:00:00+00:00", "ingredient_count": 1}
+    postgres products/P0236     v1  {"name": "FreshFarm Spring Onions 1 pc", "quantity": 176, "unit_price": 909.0, "updated_at": "2026-09-29T03:00:00+00:00", "ingredient_count": 1}
+    postgres products/P0291     v1  {"name": "FreshFarm Nori Seaweed 500 g", "quantity": 135, "unit_price": 209.0, "updated_at": "2026-09-29T10:00:00+00:00", "ingredient_count": 1}
+    postgres products/P0359     v2  {"name": "Spice Route Miso Paste 150 ml", "quantity": 47, "unit_price": 1279.0, "updated_at": "2026-11-23T10:30:33.614370+00:00", "ingredient_count": 2}
+
+Replaying the stored rule set on the stored inputs:
+  r1 (needs_more_information): does not fire - allergy record of 2025-02-11: ['CEL']
+  r2 (rejected_unsafe): FIRES - CEL via P0359 -> celery
+  replayed outcome rejected_unsafe by r2; stored outcome rejected_unsafe by r2: same
+
+In one sentence: decision 70 used customer C0137 (version 1, allergies ['CEL']) and recipe R0137 'Miso Soup' (version 1, 4 products); with rule set v2, rule r2 returned rejected_unsafe: CEL via P0359 -> celery.

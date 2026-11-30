@@ -1,0 +1,3 @@
+add P0185 x2, P0218 x1 with TTL 3s -> read {'P0185': 2, 'P0218': 1}, TTL 3s
+remove P0218 (TTL reset) -> read {'P0185': 2}, TTL 3s
+after 4s without changes -> read {}, key exists: False

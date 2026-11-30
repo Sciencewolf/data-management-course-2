@@ -1,0 +1,22 @@
+Decision cases: 28 labelled cases (tests/cases/decision_cases.json), expected outcomes {'needs_more_information': 6, 'rejected_unsafe': 11, 'not_available': 5, 'recommended': 6}
+
+Rule set v2:
+  correct: 28 / 28
+    expected needs_more_information   got needs_more_information     6
+    expected not_available            got not_available              5
+    expected recommended              got recommended                6
+    expected rejected_unsafe          got rejected_unsafe           11
+
+Rule set v1:
+  WRONG D01 C0056 R0063 'Moroccan Carrot Salad': expected needs_more_information, got recommended (r5: safe for no recorded allergies and every product in stock, total 8075 HUF) [decision 29]
+  WRONG D02 C0088 R0074 'Chana Masala': expected needs_more_information, got recommended (r5: safe for no recorded allergies and every product in stock, total 4333 HUF) [decision 30]
+  WRONG D03 C0096 R0078 'Aloo Gobi': expected needs_more_information, got not_available (r4: out of stock: P0257) [decision 31]
+  WRONG D04 C0003 R0002 'Prawn Pesto Pasta': expected needs_more_information, got recommended (r5: safe for no recorded allergies and every product in stock, total 12913 HUF) [decision 32]
+  WRONG D05 C0005 R0086 'Prawn Green Curry': expected needs_more_information, got recommended (r5: safe for no recorded allergies and every product in stock, total 10563 HUF) [decision 33]
+  WRONG D06 C0006 R0153 'Sundubu Jjigae': expected needs_more_information, got recommended (r5: safe for no recorded allergies and every product in stock, total 10014 HUF) [decision 34]
+  correct: 22 / 28
+    expected needs_more_information   got not_available              1
+    expected needs_more_information   got recommended                5
+    expected not_available            got not_available              5
+    expected recommended              got recommended                6
+    expected rejected_unsafe          got rejected_unsafe           11

@@ -1,0 +1,9 @@
+Hybrid search: 20 labelled requests, top 5, RRF k=60, depth 20 per list
+  pgvector only   recall@5 0.800  MRR@10 0.875  no relevant recipe in top 5: ['L12']
+  full-text only  recall@5 0.808  MRR@10 0.708  no relevant recipe in top 5: ['L12', 'L14']
+  hybrid (RRF)    recall@5 0.842  MRR@10 0.781  no relevant recipe in top 5: ['L12']
+
+L12 'cold soup for a hot summer day', relevant ['Gazpacho']:
+  pgvector  top 5: ['Hot and Sour Soup', 'Callaloo Soup', 'Pea Soup with Pork', 'Chicken Tom Yum Soup', 'Chicken Pho']
+  full-text top 5: ['Prawn Tom Yum Soup', 'Chicken Tom Yum Soup', 'Hot and Sour Soup', "Halaszle Fisherman's Soup", 'Minestrone Soup']
+  hybrid    top 5: ['Hot and Sour Soup', 'Chicken Tom Yum Soup', 'Prawn Tom Yum Soup', "Halaszle Fisherman's Soup", 'Minestrone Soup']

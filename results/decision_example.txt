@@ -1,0 +1,57 @@
+$ python -m grocery.decide quick vegetarian dinner --customer C0007
+Request "quick vegetarian dinner" for C0007, allergies ['EGG', 'GLU', 'MLK', 'NUT'], candidates from pgvector (allergy filter on metadata), each checked by the rules:
+  #1 score 0.624
+  decision 57 (new, rules v2 r5): R0063 'Moroccan Carrot Salad' -> RECOMMENDED
+      safe for ['EGG', 'GLU', 'MLK', 'NUT'] and every product in stock, total 8075 HUF
+  #2 score 0.594
+  decision 58 (new, rules v2 r4): R0078 'Aloo Gobi' -> NOT_AVAILABLE
+      out of stock: P0257
+  #3 score 0.582
+  decision 59 (new, rules v2 r4): R0164 'Guacamole' -> NOT_AVAILABLE
+      out of stock: P0232, P0250
+  #4 score 0.568
+  decision 60 (new, rules v2 r5): R0049 'Hummus' -> RECOMMENDED
+      safe for ['EGG', 'GLU', 'MLK', 'NUT'] and every product in stock, total 7835 HUF
+  #5 score 0.567
+  decision 61 (new, rules v2 r4): R0061 'Harira Soup' -> NOT_AVAILABLE
+      out of stock: P0232
+  #6 score 0.541
+  decision 62 (new, rules v2 r5): R0040 'Fasolada' -> RECOMMENDED
+      safe for ['EGG', 'GLU', 'MLK', 'NUT'] and every product in stock, total 7544 HUF
+  #7 score 0.532
+  decision 63 (new, rules v2 r5): R0074 'Chana Masala' -> RECOMMENDED
+      safe for ['EGG', 'GLU', 'MLK', 'NUT'] and every product in stock, total 4333 HUF
+  #8 score 0.523
+  decision 64 (new, rules v2 r5): R0219 'Fried Plantains' -> RECOMMENDED
+      safe for ['EGG', 'GLU', 'MLK', 'NUT'] and every product in stock, total 5207 HUF
+
+$ python -m grocery.decide --customer C0007 --recipe R0049
+  decision 60 (cache, rules v2 r5): R0049 'Hummus' -> RECOMMENDED
+      safe for ['EGG', 'GLU', 'MLK', 'NUT'] and every product in stock, total 7835 HUF
+
+$ python -m grocery.decide --customer C0003 --recipe R0002
+  decision 65 (new, rules v2 r3): R0002 'Prawn Pesto Pasta' -> NEEDS_MORE_INFORMATION
+      evidence missing for P0426: no ingredient list in PostgreSQL
+{
+  "missing": [
+    {
+      "product_id": "P0426",
+      "problem": "no ingredient list in PostgreSQL"
+    }
+  ]
+}
+
+$ python -m grocery.decide --customer C0003 --recipe R0002 --rules 1
+  decision 66 (new, rules v1 r5): R0002 'Prawn Pesto Pasta' -> RECOMMENDED
+      safe for no recorded allergies and every product in stock, total 12913 HUF
+{
+  "total_price_huf": 12913.0
+}
+
+$ python -m grocery.decide --customer C0056 --recipe R0063
+  decision 67 (new, rules v2 r1): R0063 'Moroccan Carrot Salad' -> NEEDS_MORE_INFORMATION
+      customer C0056 has no allergy record (never filled in the allergy form), so 'no allergies' cannot be assumed
+{
+  "missing": "allergy_record"
+}
+
